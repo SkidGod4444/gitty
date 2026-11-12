@@ -1,53 +1,40 @@
+import { ClerkProvider } from "@clerk/nextjs";
+import { shadcn } from "@clerk/ui/themes";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Geist } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/custom/theme.provider";
 import { Analytics } from "@vercel/analytics/next";
 
-const fontLora = localFont({
-  src: [
-    {
-      path: "../fonts/Lora-Bold.ttf",
-      weight: "400",
-      style: "bold",
-    },
-    {
-      path: "../fonts/Lora-SemiBold.ttf",
-      weight: "400",
-      style: "semibold",
-    },
-    {
-      path: "../fonts/Lora-Italic.ttf",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../fonts/Lora-SemiBoldItalic.ttf",
-      weight: "400",
-      style: "semibold-italic",
-    },
-    {
-      path: "../fonts/Lora-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-lora",
+// Type system, modelled on autosend.com: a soft old-style serif for display,
+// Geist for body, Geist Mono for nav, buttons and labels.
+// Fraunces is the open-licensed stand-in for their commercial Cooper Light.
+const fontDisplay = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
   display: "swap",
-  preload: true,
 });
 
+// Geist is a variable font: no fixed weight, so font-medium/bold are real.
 const fontGeist = Geist({
   subsets: ["latin"],
-  weight: "400",
   variable: "--font-geist",
   display: "swap",
-  preload: true,
+});
+
+const fontMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Gitty - Share Private Repos, Securely & Effortlessly",
+  title: {
+    default: "Gitty - Share Private Repos, Securely & Effortlessly",
+    template: "%s | Gitty",
+  },
   description:
     "Give access to your private repositories—no need to make them public. With Gitty, you control who can view your code. Share securely with collaborators, recruiters, or friends and never compromise on privacy.",
 };
@@ -58,19 +45,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${fontGeist.variable} ${fontLora.variable} antialiased bg-[#FAFAFA]`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          forcedTheme="light"
-          disableTransitionOnChange
+    <html
+      lang="en"
+      className={`${fontGeist.variable} ${fontMono.variable} ${fontDisplay.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-stone-50 antialiased" suppressHydrationWarning>
+        <ClerkProvider
+          appearance={{ theme: shadcn, cssLayerName: "clerk" }}
+          localization={{
+            signIn: {
+              start: { titleCombined: "Sign in or create an account" },
+            },
+          }}
         >
-          {children}
-        </ThemeProvider>
-        <Analytics mode="production" />
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            forcedTheme="light"
+            disableTransitionOnChange
+          >
+            {children}
+          </ThemeProvider>
+          <Analytics mode="production" />
+        </ClerkProvider>
       </body>
     </html>
   );

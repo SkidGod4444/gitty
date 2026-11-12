@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,22 +19,21 @@ export default function SiteFooter() {
             <div className="relative overflow-hidden rounded">
               <Image
                 src="/assets/gitty-logo.png"
-                alt="logo"
+                alt=""
                 className="object-center object-cover"
-                width={60}
+                width={64}
                 height={60}
-                priority
               />
             </div>
-            <span className="text-2xl font-lora font-semibold italic">
+            <span className="font-display text-2xl font-medium italic">
               Gitty
             </span>
           </Link>
           <p className="text-sm text-muted-foreground">
-            Send transactional and marketing emails with AutoSend—clean API for
-            developers, simple campaign tools for marketers.
+            Share private repositories securely—no need to make them public. You
+            control who can view your code.
           </p>
-          <span className="font-lora mt-2 text-muted-foreground">
+          <span className="mt-3 text-sm text-muted-foreground">
             Built with ❤️ by{" "}
             <Link
               href={
@@ -45,17 +43,15 @@ export default function SiteFooter() {
               rel="noopener noreferrer"
               className="underline"
             >
-              <span className="font-semibold italic text-primary">
-                Saidev Dhal
-              </span>
+              <span className="font-medium text-primary">Saidev Dhal</span>
             </Link>
           </span>
         </div>
         <div className="flex flex-col items-center md:items-end text-center md:text-right mt-4 md:mt-0 w-full md:w-auto">
-          <span className="text-[54px] md:text-[80px] font-regular font-lora opacity-20 leading-[1.2] md:leading-[1.4] slashed-zero">
+          <span className="font-display text-[54px] leading-[1.2] font-light opacity-20 md:text-[80px] md:leading-[1.4]">
             000,365
           </span>
-          <p className="text-sm font-lora italic text-muted-foreground">
+          <p className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
             Private Repositories Shared Securely
           </p>
         </div>

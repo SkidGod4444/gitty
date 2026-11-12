@@ -59,7 +59,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex uppercase font-lora tracking-tight h-6 cursor-pointer w-max items-center justify-center rounded-lg bg-transparent px-4 py-2 text-sm font-medium hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-primary/90 data-[state=open]:hover:bg-primary data-[state=open]:text-primary-foreground data-[state=open]:focus:bg-primary focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1",
+  "group inline-flex h-8 w-max cursor-pointer items-center justify-center rounded-lg bg-transparent px-3 font-mono text-sm font-semibold uppercase transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent",
 );
 
 function NavigationMenuTrigger({

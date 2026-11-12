@@ -1,5 +1,11 @@
-import React from "react";
+import type { Metadata } from "next";
+
+import UnderConstruction from "@/components/custom/site/under-construction";
+
+export const metadata: Metadata = {
+  title: "Manifesto",
+};
 
 export default function Manifesto() {
-  return <div>Oops</div>;
+  return <UnderConstruction title="The manifesto" />;
 }

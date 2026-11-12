@@ -1,5 +1,11 @@
-import React from "react";
+import type { Metadata } from "next";
+
+import UnderConstruction from "@/components/custom/site/under-construction";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+};
 
 export default function Privacy() {
-  return <div>Ok</div>;
+  return <UnderConstruction title="The privacy policy" />;
 }

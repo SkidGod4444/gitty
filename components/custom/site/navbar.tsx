@@ -1,5 +1,6 @@
 "use client";
 
+import { Show, UserButton } from "@clerk/nextjs";
 import * as Popover from "@radix-ui/react-popover";
 import { MenuIcon, Star } from "lucide-react";
 import Image from "next/image";
@@ -8,95 +9,95 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
-  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 
+// Single source of truth for desktop and mobile. Only list routes that exist.
+const navLinks = [
+  { label: "Pricing", href: "/pricing" },
+  { label: "Manifesto", href: "/manifesto" },
+];
+
+const REPO_URL = "https://l.devwtf.in/gitty";
+
+function StarButton({ className }: { className?: string }) {
+  return (
+    <Button variant="outline" asChild className={className}>
+      <Link
+        href={REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Star Gitty"
+      >
+        <Star aria-hidden="true" />
+        23405
+      </Link>
+    </Button>
+  );
+}
+
 export default function SiteNavbar() {
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-stone-200 backdrop-blur-lg py-2 px-4 lg:px-6">
-      <div className="flex h-14 w-full max-w-7xl items-center justify-between gap-4 mx-auto">
+    <header className="sticky top-0 z-50 w-full border-b bg-stone-50/80 px-5 py-1 backdrop-blur-lg">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4">
         {/* Left: Logo */}
-        <Link
-          href="/"
-          className="flex items-center space-x-2 select-none cursor-pointer"
-        >
-          <div className="relative overflow-hidden rounded">
-            <Image
-              src="/assets/gitty-logo.png"
-              alt="logo"
-              className="object-center object-cover"
-              width={60}
-              height={60}
-              priority
-            />
-          </div>
-          <span className="text-2xl font-lora font-semibold italic">Gitty</span>
+        <Link href="/" className="flex items-center space-x-2 select-none">
+          <Image
+            src="/assets/gitty-logo.png"
+            alt=""
+            className="rounded object-cover object-center"
+            width={64}
+            height={60}
+            priority
+          />
+          <span className="font-display text-2xl font-medium italic">
+            Gitty
+          </span>
         </Link>
 
-        {/* Center: Nav Links (desktop) */}
-        <div className="hidden flex-1 justify-center md:flex">
-          <NavigationMenu>
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>FEATURES</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <NavigationMenuLink className="cursor-pointer">
-                    Link
-                  </NavigationMenuLink>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
+        {/* Center: Nav links (desktop) */}
+        <NavigationMenu
+          aria-label="Main"
+          className="hidden flex-1 justify-center md:flex"
+        >
+          <NavigationMenuList>
+            {navLinks.map((link) => (
+              <NavigationMenuItem key={link.href}>
                 <NavigationMenuLink
                   asChild
                   className={navigationMenuTriggerStyle()}
                 >
-                  <Link href="/demo">DEMO</Link>
+                  <Link href={link.href}>{link.label}</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  asChild
-                  className={navigationMenuTriggerStyle()}
-                >
-                  <Link href="/pricing">Pricing</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  asChild
-                  className={navigationMenuTriggerStyle()}
-                >
-                  <Link href="/manifesto">Manifesto</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-        </div>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
 
-        {/* Right: Auth buttons (desktop) */}
+        {/* Right: Actions (desktop) */}
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant={"outline"} asChild>
-            <Link
-              href="https://l.devwtf.in/gitty"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Star aria-hidden="true" />
-              23405
-            </Link>
-          </Button>
-          <Button asChild>
-            <Link href="/auth">Get Started</Link>
-          </Button>
+          <StarButton />
+          <Show when="signed-out">
+            <Button asChild>
+              <Link href="/auth">Get Started</Link>
+            </Button>
+          </Show>
+          <Show when="signed-in">
+            <Button asChild>
+              <Link href="/app">Dashboard</Link>
+            </Button>
+            <UserButton />
+          </Show>
         </div>
 
         {/* Mobile: Menu button + popover */}
         <div className="flex items-center gap-2 md:hidden">
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
           <Popover.Root>
             <Popover.Trigger asChild>
               <Button
@@ -111,56 +112,43 @@ export default function SiteNavbar() {
               <Popover.Content
                 sideOffset={8}
                 align="end"
-                className="z-50 mt-1.5 w-56 rounded-lg border bg-popover p-2 shadow-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+                className="z-50 mt-1.5 w-56 rounded-lg border bg-popover p-2 shadow-lg outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
               >
-                <div className="flex flex-col gap-1">
-                  <Button
-                    variant="ghost"
-                    asChild
-                    className="justify-start w-full shadow-none"
-                  >
-                    <Link href="/features">Features</Link>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    asChild
-                    className="justify-start w-full shadow-none"
-                  >
-                    <Link href="/demo">Demo</Link>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    asChild
-                    className="justify-start w-full shadow-none"
-                  >
-                    <Link href="/pricing">Pricing</Link>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    asChild
-                    className="justify-start w-full shadow-none"
-                  >
-                    <Link href="/manifesto">Manifesto</Link>
-                  </Button>
-                </div>
-                <div className="mt-2 border-t pt-2 flex flex-col gap-2">
-                  <Button variant={"outline"} asChild>
-                    <Link
-                      href="https://l.devwtf.in/gitty"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Star aria-hidden="true" />
-                      23405
-                    </Link>
-                  </Button>
-                  <Button className="w-full">Sign Up</Button>
+                <nav aria-label="Main" className="flex flex-col gap-1">
+                  {navLinks.map((link) => (
+                    <Popover.Close asChild key={link.href}>
+                      <Button
+                        variant="ghost"
+                        asChild
+                        className="w-full justify-start shadow-none"
+                      >
+                        <Link href={link.href}>{link.label}</Link>
+                      </Button>
+                    </Popover.Close>
+                  ))}
+                </nav>
+                <div className="mt-2 flex flex-col gap-2 border-t pt-2">
+                  <StarButton />
+                  <Show when="signed-out">
+                    <Popover.Close asChild>
+                      <Button asChild className="w-full">
+                        <Link href="/auth">Get Started</Link>
+                      </Button>
+                    </Popover.Close>
+                  </Show>
+                  <Show when="signed-in">
+                    <Popover.Close asChild>
+                      <Button asChild className="w-full">
+                        <Link href="/app">Dashboard</Link>
+                      </Button>
+                    </Popover.Close>
+                  </Show>
                 </div>
               </Popover.Content>
             </Popover.Portal>
           </Popover.Root>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }
